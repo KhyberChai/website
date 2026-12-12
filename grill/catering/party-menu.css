@@ -1,10 +1,4 @@
 .party-section {
-  border-top: 3px solid var(--red);
-  background:
-    linear-gradient(45deg, transparent 36%, #c7a16b 37% 45%, transparent 46%) 0 0 / 24px 12px repeat-x,
-    linear-gradient(-45deg, transparent 36%, #c7a16b 37% 45%, transparent 46%) 0 0 / 24px 12px repeat-x,
-    linear-gradient(#273e37, #273e37) 0 0 / 100% 12px no-repeat,
-    #f2ebde;
   padding-block: clamp(42px, 7vw, 84px);
 }
 
