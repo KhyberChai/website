@@ -31,7 +31,7 @@ const menu = [
   {
     name: "Rice",
     limit: () => 1,
-    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", { name: "Jeera Rice", adjustment: -2 }, { name: "Chana Pulao", adjustment: -2 }],
+    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", "Jeera Rice", "Chana Pulao"],
   },
   {
     name: "Dessert",
@@ -54,7 +54,7 @@ function element(tag, className, value) {
 }
 
 function formatAdjustment(adjustment) {
-  return `${adjustment < 0 ? "−" : "+"}$${Math.abs(adjustment)}`;
+  return `+$${adjustment}`;
 }
 
 function makeGroup(category) {

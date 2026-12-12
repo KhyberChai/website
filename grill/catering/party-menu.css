@@ -4,17 +4,28 @@
 
 .party-section > .wrap { max-width: 1200px; }
 
-.party-intro { margin-bottom: 24px; }
+.party-intro {
+  display: flex;
+  align-items: center;
+  gap: clamp(11px, 2vw, 24px);
+  margin-bottom: 24px;
+}
+
+.party-logo {
+  width: clamp(54px, 9vw, 104px);
+  height: auto;
+  flex: none;
+}
 
 .party-intro .eyebrow { color: #326865; }
 
 .party-intro h2 {
   color: var(--red);
-  font-size: clamp(52px, 8vw, 82px);
+  font-size: clamp(44px, 8vw, 82px);
   margin: 8px 0 12px;
 }
 
-.party-intro > p:last-child { max-width: 57ch; }
+.party-intro > div > p:last-child { max-width: 57ch; }
 
 .party-tiers, .party-group {
   min-inline-size: 0;
