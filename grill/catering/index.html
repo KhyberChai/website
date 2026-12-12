@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#9e2b19">
   <title>Halal Pakistani Catering in Surrey | Khyber Chai &amp; Grill</title>
-  <meta name="description" content="Order halal catering trays from Khyber Chai &amp; Grill in Surrey, BC, for office lunches, family gatherings and events. Ask about catering for more than 20 guests.">
+  <meta name="description" content="Build a halal party menu from $28 per person or order individual catering trays from Khyber Chai &amp; Grill in Surrey, BC.">
   <link rel="canonical" href="https://www.khyberchai.com/grill/catering/">
   <link rel="icon" href="/assets/grill-logo.png">
   <link rel="stylesheet" href="/assets/styles.css?v=nashta-arch-20261108">
+  <link rel="stylesheet" href="/grill/catering/party-menu.css">
+  <script defer src="/grill/catering/party-menu.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Halal Pakistani Catering in Surrey | Khyber Chai &amp; Grill">
-  <meta property="og:description" content="Order halal catering trays from Khyber Chai &amp; Grill in Surrey, BC, for office lunches, family gatherings and events. Ask about catering for more than 20 guests.">
+  <meta property="og:description" content="Build a halal party menu from $28 per person or order individual catering trays from Khyber Chai &amp; Grill in Surrey, BC.">
   <meta property="og:url" content="https://www.khyberchai.com/grill/catering/">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Halal catering in Surrey","serviceType":"Halal catering","url":"https://www.khyberchai.com/grill/catering/","provider":{"@id":"https://www.khyberchai.com/grill/#restaurant"},"areaServed":{"@type":"City","name":"Surrey"}}</script>
   <style>
@@ -59,10 +61,10 @@
       <div>
         <p class="eyebrow">Khyber Chai &amp; Grill · Surrey, BC</p>
         <h1>Halal catering<br><em>in Surrey.</em></h1>
-        <p class="lead">Order halal Pakistani and Afghan trays in Surrey for office lunches, family gatherings and events. Choose from Dum Chicken Biryani, tandoori BBQ, Kabuli Pulao and more.</p>
+        <p class="lead">Halal Pakistani and Afghan catering for family gatherings, celebrations and office lunches. Choose a per-person party menu or order individual trays.</p>
         <div class="actions">
-          <a class="button" href="https://khyber-chai-grill.square.site/catering">Order catering trays <span aria-hidden="true">↗</span></a>
-          <a class="button outline" href="#custom-orders">Custom orders</a>
+          <a class="button" href="#party-packages">Build a party menu <span aria-hidden="true">↓</span></a>
+          <a class="button outline" href="#catering-trays">Shop catering trays</a>
         </div>
       </div>
       <div class="hero-media">
@@ -72,10 +74,87 @@
         </figure>
       </div>
     </section>
+    <section class="party-section" id="party-packages" aria-labelledby="party-title">
+      <div class="wrap">
+        <div class="party-intro">
+          <p class="eyebrow">Per-person catering · 100% halal</p>
+          <h2 id="party-title">Party packages</h2>
+          <p>Choose a package, pick your dishes and see your subtotal before requesting a booking.</p>
+        </div>
+        <form id="party-form" action="https://formsubmit.co/inquiry@khyberchai.com" method="POST">
+          <input type="hidden" name="_subject" value="New Party Package Inquiry - Khyber Chai &amp; Grill">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.khyberchai.com/thank-you.html">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+          <input type="hidden" name="Location" value="Surrey · Chai &amp; Grill">
+          <input type="hidden" name="Menu selections" id="party-menu-details">
+          <input type="hidden" name="Estimated package subtotal" id="party-subtotal-details">
+
+          <fieldset class="party-tiers">
+            <legend class="party-sr-only">Choose your party package</legend>
+            <label class="party-tier">
+              <input type="radio" name="Package" value="Khyber Table" checked disabled>
+              <span class="party-tier-body">
+                <span class="party-tier-name">Khyber Table</span>
+                <span class="party-price"><data value="28">$28</data> / person</span>
+                <span>1 starter · 3 mains · naan · 1 dessert</span>
+              </span>
+            </label>
+            <label class="party-tier">
+              <input type="radio" name="Package" value="Khyber Feast" disabled>
+              <span class="party-tier-body">
+                <span class="party-tier-name">Khyber Feast</span>
+                <span class="party-price"><data value="32">$32</data> / person</span>
+                <span>2 starters · 3 mains · naan, raita &amp; salad · 1 dessert</span>
+              </span>
+            </label>
+            <label class="party-tier">
+              <input type="radio" name="Package" value="Tandoori Feast" disabled>
+              <span class="party-tier-body">
+                <span class="party-tier-name">Tandoori Feast</span>
+                <span class="party-price"><data value="35">$35</data> / person</span>
+                <span>2 starters · 4 mains including BBQ · naan, raita &amp; salad · 1 dessert</span>
+              </span>
+            </label>
+          </fieldset>
+          <p class="party-fallback" id="party-fallback">To plan your package, call <a href="tel:+16045930080">604-593-0080</a> or <a href="mailto:catering@khyberchai.com">email our catering team</a>.</p>
+
+          <div class="party-builder" id="party-builder" hidden>
+            <div class="party-dishes">
+              <h3>Pick your dishes</h3>
+              <p class="party-inclusions" id="party-inclusions"></p>
+              <div id="party-dish-groups"></div>
+            </div>
+            <div class="party-booking">
+              <h3>Plan your event</h3>
+              <div class="party-fields">
+                <label>Guests<input type="number" name="Guests" id="party-guests" min="1" step="1" required inputmode="numeric"></label>
+                <label>Event date<input type="date" name="Event Date" required></label>
+              </div>
+              <div class="party-estimate" aria-live="polite">
+                <p>Estimated package subtotal</p>
+                <output id="party-estimate" for="party-guests">Enter your guest count</output>
+                <small id="party-calculation"></small>
+              </div>
+              <div class="party-fields">
+                <label>Your name<input name="Name" autocomplete="name" required maxlength="100"></label>
+                <label>Email address<input name="Email" type="email" autocomplete="email" required maxlength="254"></label>
+                <label class="party-full">Phone <span>(optional)</span><input name="Phone" type="tel" autocomplete="tel" maxlength="40"></label>
+                <label class="party-full">Event notes <span>(optional)</span><textarea name="Message" rows="3" maxlength="1000" placeholder="Dietary requests, timing or anything we should know"></textarea></label>
+              </div>
+              <p class="party-fine-print">Prices in CAD before tax. We’ll confirm availability and your final total before you book.</p>
+              <button class="button" type="submit">Request this menu <span aria-hidden="true">↗</span></button>
+              <p id="party-error" class="party-error" role="alert"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
     <section class="wrap section" id="catering-trays">
       <div class="section-head">
-        <h2>Catering trays.</h2>
-        <p>Use the Square menu to choose your dishes, compare tray sizes and prices, and check availability before ordering.</p>
+        <h2>Individual catering trays</h2>
+        <p>Order by the tray on Square. See current sizes, prices and availability.</p>
       </div>
       <div class="tray-grid">
         <article>
