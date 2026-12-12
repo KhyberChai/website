@@ -7,9 +7,9 @@ const calculation = document.querySelector("#party-calculation");
 const error = document.querySelector("#party-error");
 
 const packages = {
-  "Khyber Table": { starters: 1, bbq: 0, sides: "Naan" },
-  "Khyber Feast": { starters: 2, bbq: 0, sides: "Naan, raita and salad" },
-  "Tandoori Feast": { starters: 2, bbq: 1, sides: "Naan, raita and salad" },
+  "Khyber Table": { starters: 1, grill: 1, sides: "Naan" },
+  "Khyber Feast": { starters: 2, grill: 1, sides: "Naan, raita and salad" },
+  "Tandoori Feast": { starters: 2, grill: 2, sides: "Naan, raita and salad" },
 };
 
 const menu = [
@@ -19,19 +19,19 @@ const menu = [
     dishes: ["Vegetable Samosas", "Chicken Samosas", "Veg Pakoras", "Mantu", "Dahi Bharay", "Samosa Chaat", "Chana (Papri) Chaat"],
   },
   {
-    name: "Rice",
-    limit: () => 1,
-    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", "Jeera Rice"],
-  },
-  {
     name: "Curries",
-    limit: () => 2,
+    limit: () => 1,
     dishes: ["Butter Chicken", "Chicken Handi", "Beef Korma", "Daal Gosht", "Kebab Masala", "Butter Paneer", "Channa Daal"],
   },
   {
-    name: "Tandoori BBQ",
-    limit: (tier) => tier.bbq,
+    name: "Grill",
+    limit: (tier) => tier.grill,
     dishes: ["Tandoori Chicken", "Boneless Chicken Tikka", "Chicken Malai Boti", "Seekh Kebab", "Bihari Beef", "Paneer Tikka"],
+  },
+  {
+    name: "Rice",
+    limit: () => 1,
+    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", "Jeera Rice"],
   },
   {
     name: "Dessert",
@@ -84,9 +84,7 @@ function updateMenu() {
     const limit = group.limit(tier);
     selectedDishes(group).slice(limit).forEach((input) => { input.checked = false; });
     const selected = selectedDishes(group).length;
-    group.fieldset.hidden = limit === 0;
     group.count.textContent = `Choose ${limit} · ${selected}/${limit} selected`;
-    group.inputs.forEach((input) => { input.disabled = limit === 0; });
   }
 }
 
@@ -141,9 +139,7 @@ partyForm.addEventListener("submit", (event) => {
     return;
   }
   document.querySelector("#party-menu-details").value = [
-    ...groups
-      .filter((group) => group.limit(tier))
-      .map((group) => `${group.name}: ${selectedDishes(group).map((input) => input.value).join(", ")}`),
+    ...groups.map((group) => `${group.name}: ${selectedDishes(group).map((input) => input.value).join(", ")}`),
     `Included sides: ${tier.sides}`,
   ].join("\n");
   document.querySelector("#party-subtotal-details").value =

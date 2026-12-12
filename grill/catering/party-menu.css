@@ -91,7 +91,7 @@
   align-items: start;
 }
 
-.party-builder[hidden], .party-group[hidden] { display: none; }
+.party-builder[hidden] { display: none; }
 
 .party-dishes, .party-booking {
   min-width: 0;
