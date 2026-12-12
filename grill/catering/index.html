@@ -136,10 +136,16 @@
                 <label>Guests<input type="number" name="Guests" id="party-guests" min="1" step="1" required inputmode="numeric"></label>
                 <label>Event date<input type="date" name="Event Date" required></label>
               </div>
+              <label class="party-choice party-takeaway">
+                <input type="checkbox" name="Fulfilment" id="party-takeaway" value="Takeaway only" data-discount-percent="10">
+                <strong>Takeaway only</strong>
+                <span class="party-dish-adjustment">10% off</span>
+              </label>
               <div class="party-estimate" aria-live="polite">
                 <p>Estimated package subtotal</p>
-                <output id="party-estimate" for="party-guests">Enter your guest count</output>
+                <output id="party-estimate" for="party-guests party-takeaway">Enter your guest count</output>
                 <small id="party-calculation"></small>
+                <small id="party-savings" class="party-savings" hidden></small>
               </div>
               <div class="party-fields">
                 <label>Your name<input name="Name" autocomplete="name" required maxlength="100"></label>

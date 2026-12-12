@@ -1,9 +1,11 @@
 const partyForm = document.querySelector("#party-form");
 const tiers = [...partyForm.querySelectorAll('input[name="Package"]')];
 const guestCount = partyForm.elements.Guests;
+const takeaway = partyForm.elements.Fulfilment;
 const inclusions = document.querySelector("#party-inclusions");
 const estimate = document.querySelector("#party-estimate");
 const calculation = document.querySelector("#party-calculation");
+const savings = document.querySelector("#party-savings");
 const error = document.querySelector("#party-error");
 
 const packages = {
@@ -101,11 +103,18 @@ function updateEstimate() {
   const tier = tiers.find((input) => input.checked);
   const basePrice = Number(tier.labels[0].querySelector("data").value);
   const adjustment = groups.flatMap(selectedDishes).reduce((total, input) => total + Number(input.dataset.adjustment), 0);
-  const price = basePrice + adjustment;
+  const unitPriceCents = (basePrice + adjustment) * 100;
+  const discountPercent = Number(takeaway.dataset.discountPercent);
+  const discountCents = takeaway.checked ? Math.round(unitPriceCents * discountPercent / 100) : 0;
+  const discountedPriceCents = unitPriceCents - discountCents;
   const guests = guestCount.valueAsNumber;
-  const hasGuests = guestCount.validity.valid && Number.isSafeInteger(guests) && Number.isSafeInteger(price * guests);
-  estimate.textContent = hasGuests ? money.format(price * guests) : "Enter your guest count";
-  calculation.textContent = `${hasGuests ? `${guests} × ` : ""}${money.format(price)} per person`;
+  const hasGuests = guestCount.validity.valid && Number.isSafeInteger(guests) && Number.isSafeInteger(unitPriceCents * guests);
+  estimate.textContent = hasGuests ? money.format(discountedPriceCents * guests / 100) : "Enter your guest count";
+  calculation.textContent = `${hasGuests ? `${guests} × ` : ""}${money.format(discountedPriceCents / 100)} per person`;
+  savings.hidden = !takeaway.checked;
+  savings.textContent = takeaway.checked
+    ? `${discountPercent}% takeaway discount saves ${money.format(discountCents * (hasGuests ? guests : 1) / 100)}${hasGuests ? "" : " per person"}`
+    : "";
   return hasGuests;
 }
 
@@ -134,6 +143,7 @@ dishGroups.addEventListener("change", (event) => {
 });
 
 guestCount.addEventListener("input", updateEstimate);
+takeaway.addEventListener("change", updateEstimate);
 
 partyForm.addEventListener("submit", (event) => {
   const tier = currentPackage();
@@ -161,7 +171,7 @@ partyForm.addEventListener("submit", (event) => {
     `Included sides: ${tier.sides}`,
   ].join("\n");
   document.querySelector("#party-subtotal-details").value =
-    `${estimate.textContent} CAD before tax (${calculation.textContent})`;
+    [`${estimate.textContent} CAD before tax (${calculation.textContent})`, savings.textContent].filter(Boolean).join("\n");
 });
 
 updateMenu();

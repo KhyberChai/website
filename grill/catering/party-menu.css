@@ -207,6 +207,8 @@
 
 .party-full { grid-column: 1 / -1; }
 
+.party-takeaway { margin-top: 12px; }
+
 .party-estimate {
   margin: 16px 0;
   padding: 14px;
@@ -221,6 +223,11 @@
   display: block;
   font: 700 26px/1.2 var(--heading);
   margin: 3px 0;
+}
+
+.party-savings:not([hidden]) {
+  display: block;
+  margin-top: 5px;
 }
 
 .party-fine-print, .party-fallback {
