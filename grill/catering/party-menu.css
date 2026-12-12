@@ -103,7 +103,11 @@
 .party-inclusions {
   color: #32615e;
   font-size: 14px;
-  margin-bottom: 24px;
+}
+
+.party-adjustment-note {
+  font-size: 13px;
+  margin: 4px 0 24px;
 }
 
 .party-group + .party-group { margin-top: 17px; }
@@ -153,6 +157,14 @@
   height: 16px;
   margin: 0;
   accent-color: #326865;
+}
+
+.party-dish-adjustment {
+  margin-left: auto;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .party-fields { gap: 12px; }

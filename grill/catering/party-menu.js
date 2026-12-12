@@ -21,22 +21,22 @@ const menu = [
   {
     name: "Curries",
     limit: () => 1,
-    dishes: ["Butter Chicken", "Chicken Handi", "Beef Korma", "Daal Gosht", "Kebab Masala", "Butter Paneer", "Channa Daal"],
+    dishes: ["Butter Chicken", "Chicken Handi", { name: "Beef Qourma", adjustment: 2 }, "Daal Gosht", "Kebab Masala", "Butter Paneer", "Channa Daal"],
   },
   {
     name: "Grill",
     limit: (tier) => tier.grill,
-    dishes: ["Tandoori Chicken", "Boneless Chicken Tikka", "Chicken Malai Boti", "Seekh Kebab", "Bihari Beef", "Paneer Tikka"],
+    dishes: ["Tandoori Chicken", "Boneless Chicken Tikka", "Chicken Malai Boti", "Seekh Kebab", { name: "Bihari Beef", adjustment: 2 }, "Paneer Tikka"],
   },
   {
     name: "Rice",
     limit: () => 1,
-    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", "Jeera Rice"],
+    dishes: ["Dum Chicken Biryani", "Kabuli Pulao", { name: "Jeera Rice", adjustment: -2 }, { name: "Chana Pulao", adjustment: -2 }],
   },
   {
     name: "Dessert",
     limit: () => 1,
-    dishes: ["Gulab Jamun", "Shahi Tukre"],
+    dishes: ["Shahi Tukde", "Gulab Jamun", "Kheer", { name: "Gajar Halwa", adjustment: 2 }],
   },
 ];
 
@@ -53,6 +53,10 @@ function element(tag, className, value) {
   return node;
 }
 
+function formatAdjustment(adjustment) {
+  return `${adjustment < 0 ? "−" : "+"}$${Math.abs(adjustment)}`;
+}
+
 function makeGroup(category) {
   const fieldset = element("fieldset", "party-group");
   const legend = element("legend", "party-group-title", category.name);
@@ -61,11 +65,16 @@ function makeGroup(category) {
   legend.append(" ", count);
   const choices = element("div", "party-choices");
   const inputs = category.dishes.map((dish) => {
+    const { name, adjustment = 0 } = typeof dish === "string" ? { name: dish } : dish;
     const label = element("label", "party-choice");
     const input = document.createElement("input");
     input.type = "checkbox";
-    input.value = dish;
-    label.append(input, element("span", "party-dish-name", dish));
+    input.value = name;
+    input.dataset.adjustment = adjustment;
+    label.append(input, element("span", "party-dish-name", name));
+    if (adjustment) {
+      label.append(element("span", "party-dish-adjustment", formatAdjustment(adjustment)));
+    }
     choices.append(label);
     return input;
   });
@@ -90,11 +99,13 @@ function updateMenu() {
 
 function updateEstimate() {
   const tier = tiers.find((input) => input.checked);
-  const price = Number(tier.labels[0].querySelector("data").value);
+  const basePrice = Number(tier.labels[0].querySelector("data").value);
+  const adjustment = groups.flatMap(selectedDishes).reduce((total, input) => total + Number(input.dataset.adjustment), 0);
+  const price = basePrice + adjustment;
   const guests = guestCount.valueAsNumber;
   const hasGuests = guestCount.validity.valid && Number.isSafeInteger(guests) && Number.isSafeInteger(price * guests);
   estimate.textContent = hasGuests ? money.format(price * guests) : "Enter your guest count";
-  calculation.textContent = hasGuests ? `${guests} × ${money.format(price)} per person` : "";
+  calculation.textContent = `${hasGuests ? `${guests} × ` : ""}${money.format(price)} per person`;
   return hasGuests;
 }
 
@@ -119,6 +130,7 @@ dishGroups.addEventListener("change", (event) => {
     return;
   }
   updateMenu();
+  updateEstimate();
 });
 
 guestCount.addEventListener("input", updateEstimate);
@@ -139,7 +151,13 @@ partyForm.addEventListener("submit", (event) => {
     return;
   }
   document.querySelector("#party-menu-details").value = [
-    ...groups.map((group) => `${group.name}: ${selectedDishes(group).map((input) => input.value).join(", ")}`),
+    ...groups.map((group) => {
+      const dishes = selectedDishes(group).map((input) => {
+        const adjustment = Number(input.dataset.adjustment);
+        return adjustment ? `${input.value} (${formatAdjustment(adjustment)} per person)` : input.value;
+      });
+      return `${group.name}: ${dishes.join(", ")}`;
+    }),
     `Included sides: ${tier.sides}`,
   ].join("\n");
   document.querySelector("#party-subtotal-details").value =
