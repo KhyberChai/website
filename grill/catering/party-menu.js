@@ -9,9 +9,9 @@ const savings = document.querySelector("#party-savings");
 const error = document.querySelector("#party-error");
 
 const packages = {
-  "Khyber Table": { starters: 1, curries: 1, sides: "Naan" },
-  "Khyber Feast": { starters: 2, curries: 1, sides: "Naan, raita and salad" },
-  "Tandoori Feast": { starters: 2, curries: 2, sides: "Naan, raita and salad" },
+  "Khyber Table": { starters: 1, grill: 1, sides: "Naan" },
+  "Khyber Feast": { starters: 2, grill: 1, sides: "Naan, raita and salad" },
+  "Tandoori Feast": { starters: 2, grill: 2, sides: "Naan, raita and salad" },
 };
 
 const menu = [
@@ -22,12 +22,12 @@ const menu = [
   },
   {
     name: "Curries",
-    limit: (tier) => tier.curries,
+    limit: () => 1,
     dishes: ["Butter Chicken", "Chicken Handi", { name: "Beef Qourma", adjustment: 2 }, "Daal Gosht", "Kebab Masala", "Butter Paneer", "Channa Daal"],
   },
   {
     name: "Grill",
-    limit: () => 1,
+    limit: (tier) => tier.grill,
     dishes: ["Tandoori Chicken", "Boneless Chicken Tikka", "Chicken Malai Boti", "Seekh Kebab", { name: "Bihari Beef", adjustment: 2 }, "Paneer Tikka"],
   },
   {
