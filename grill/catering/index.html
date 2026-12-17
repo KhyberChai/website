@@ -10,7 +10,7 @@
   <link rel="icon" href="/assets/grill-logo.png">
   <link rel="stylesheet" href="/assets/styles.css?v=nashta-arch-20261108">
   <link rel="stylesheet" href="/grill/catering/party-menu.css">
-  <script defer src="/grill/catering/party-menu.js?v=party-grill"></script>
+  <script defer src="/grill/catering/party-menu.js?v=party-minimum-20"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Halal Pakistani Catering in Surrey | Khyber Chai &amp; Grill">
   <meta property="og:description" content="Build a halal party menu with base prices of $28, $32 or $36 per person, or order individual catering trays from Khyber Chai &amp; Grill in Surrey, BC.">
@@ -81,7 +81,7 @@
           <div>
             <p class="eyebrow">Per-person catering · 100% halal</p>
             <h2 id="party-title">Party packages</h2>
-            <p>Choose a package, pick your dishes and see your subtotal before requesting a booking.</p>
+            <p>Party packages are available for groups of 20 or more. For smaller groups, <a class="text-link" href="#catering-trays">browse our catering trays</a>.</p>
           </div>
         </div>
         <form id="party-form" action="https://formsubmit.co/inquiry@khyberchai.com" method="POST">
@@ -133,9 +133,10 @@
             <div class="party-booking">
               <h3>Plan your event</h3>
               <div class="party-fields">
-                <label>Guests<input type="number" name="Guests" id="party-guests" min="1" step="1" required inputmode="numeric"></label>
+                <label>Guests <span>(minimum 20)</span><input type="number" name="Guests" id="party-guests" min="20" step="1" required inputmode="numeric" aria-describedby="party-small-group"></label>
                 <label>Event date<input type="date" name="Event Date" required></label>
               </div>
+              <p class="party-fine-print" id="party-small-group">Fewer than 20 guests? <a class="text-link" href="#catering-trays">Shop catering trays</a>.</p>
               <label class="party-choice party-takeaway">
                 <input type="checkbox" name="Fulfilment" id="party-takeaway" value="Takeaway only" data-discount-percent="10">
                 <strong>Takeaway only</strong>
