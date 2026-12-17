@@ -189,7 +189,7 @@
 
 .party-fields label span { font-weight: 400; }
 
-.party-fields input, .party-fields textarea {
+.party-fields input, .party-fields select, .party-fields textarea {
   display: block;
   width: 100%;
   min-width: 0;

@@ -1,6 +1,8 @@
 const partyForm = document.querySelector("#party-form");
 const tiers = [...partyForm.querySelectorAll('input[name="Package"]')];
 const guestCount = partyForm.elements.Guests;
+const eventDate = document.querySelector("#party-event-date");
+const eventTime = document.querySelector("#party-event-time");
 const takeaway = partyForm.elements.Fulfilment;
 const inclusions = document.querySelector("#party-inclusions");
 const estimate = document.querySelector("#party-estimate");
@@ -43,6 +45,48 @@ const menu = [
 ];
 
 const money = new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" });
+const surreyClock = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Vancouver", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+const weekdayHours = [[15 * 60, 22 * 60 + 30]];
+const weekendHours = [[11 * 60, 15 * 60], [16 * 60, 22 * 60 + 30]];
+
+function eventTimeOptions() {
+  const { year, month, day, hour, minute } = Object.fromEntries(
+    surreyClock.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+  );
+  const today = `${year}-${month}-${day}`;
+  eventDate.min = today;
+  if (!eventDate.value) return [new Option("Choose a date first", "")];
+  if (eventDate.value < today) return [new Option("Choose today or a future date", "")];
+
+  const weekday = eventDate.valueAsDate.getUTCDay();
+  if (weekday === 1) return [new Option("Closed Mondays", "")];
+
+  const nextMinute = eventDate.value === today ? Number(hour) * 60 + Number(minute) + 1 : 0;
+  const windows = weekday === 0 || weekday === 6 ? weekendHours : weekdayHours;
+  const times = [];
+  for (const [opening, closing] of windows) {
+    const firstSlot = Math.max(opening, Math.ceil(nextMinute / 15) * 15);
+    for (let slot = firstSlot; slot < closing; slot += 15) {
+      const hours = Math.floor(slot / 60);
+      const minutes = String(slot % 60).padStart(2, "0");
+      const label = `${hours % 12 || 12}:${minutes} ${hours < 12 ? "AM" : "PM"}`;
+      times.push(new Option(label, label));
+    }
+  }
+  return [new Option(times.length ? "Choose a time" : "No times left for this date", ""), ...times];
+}
+
+function updateEventTimes() {
+  const selectedTime = eventTime.value;
+  const options = eventTimeOptions();
+  eventTime.replaceChildren(...options);
+  if (options.some((option) => option.value === selectedTime)) {
+    eventTime.value = selectedTime;
+  }
+}
 
 function currentPackage() {
   return packages[partyForm.elements.Package.value];
@@ -148,9 +192,15 @@ dishGroups.addEventListener("change", (event) => {
 });
 
 guestCount.addEventListener("input", updateEstimate);
+eventDate.addEventListener("input", updateEventTimes);
 takeaway.addEventListener("change", updateEstimate);
 
 partyForm.addEventListener("submit", (event) => {
+  updateEventTimes();
+  if (!eventDate.reportValidity() || !eventTime.reportValidity()) {
+    event.preventDefault();
+    return;
+  }
   const tier = currentPackage();
   const missing = groups.find((group) => selectedDishes(group).length !== group.limit(tier));
   if (missing) {
@@ -181,5 +231,6 @@ partyForm.addEventListener("submit", (event) => {
 
 updateMenu();
 updateEstimate();
+updateEventTimes();
 document.querySelector("#party-builder").hidden = false;
 document.querySelector("#party-fallback").hidden = true;
