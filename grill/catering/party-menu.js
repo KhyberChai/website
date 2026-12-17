@@ -68,11 +68,9 @@ function eventTimeOptions() {
   const windows = weekday === 0 || weekday === 6 ? weekendHours : weekdayHours;
   const times = [];
   for (const [opening, closing] of windows) {
-    const firstSlot = Math.max(opening, Math.ceil(nextMinute / 15) * 15);
-    for (let slot = firstSlot; slot < closing; slot += 15) {
-      const hours = Math.floor(slot / 60);
-      const minutes = String(slot % 60).padStart(2, "0");
-      const label = `${hours % 12 || 12}:${minutes} ${hours < 12 ? "AM" : "PM"}`;
+    const firstHour = Math.ceil(Math.max(opening, nextMinute) / 60);
+    for (let hour = firstHour; hour * 60 < closing; hour += 1) {
+      const label = `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`;
       times.push(new Option(label, label));
     }
   }
