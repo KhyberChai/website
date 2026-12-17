@@ -109,7 +109,12 @@ function updateEstimate() {
   const discountedPriceCents = unitPriceCents - discountCents;
   const guests = guestCount.valueAsNumber;
   const hasGuests = guestCount.validity.valid && Number.isSafeInteger(guests) && Number.isSafeInteger(unitPriceCents * guests);
-  estimate.textContent = hasGuests ? money.format(discountedPriceCents * guests / 100) : "Enter your guest count";
+  estimate.textContent = "Enter your guest count";
+  if (guestCount.validity.rangeUnderflow) {
+    estimate.textContent = `Minimum ${guestCount.min} guests`;
+  } else if (hasGuests) {
+    estimate.textContent = money.format(discountedPriceCents * guests / 100);
+  }
   calculation.textContent = `${hasGuests ? `${guests} × ` : ""}${money.format(discountedPriceCents / 100)} per person`;
   savings.hidden = !takeaway.checked;
   savings.textContent = takeaway.checked
