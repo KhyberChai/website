@@ -9,8 +9,8 @@
   <link rel="canonical" href="https://www.khyberchai.com/grill/catering/">
   <link rel="icon" href="/assets/grill-logo.png">
   <link rel="stylesheet" href="/assets/styles.css?v=nashta-arch-20261108">
-  <link rel="stylesheet" href="/grill/catering/party-menu.css?v=party-time">
-  <script defer src="/grill/catering/party-menu.js?v=party-hourly"></script>
+  <link rel="stylesheet" href="/grill/catering/party-menu.css?v=custom-quote-1">
+  <script defer src="/grill/catering/party-menu.js?v=custom-quote-1"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Halal Pakistani Catering in Surrey | Khyber Chai &amp; Grill">
   <meta property="og:description" content="Build a halal party menu with base prices of $28, $32 or $36 per person, or order individual catering trays from Khyber Chai &amp; Grill in Surrey, BC.">
@@ -120,14 +120,31 @@
                 <span>2 starters · 1 curry · 2 grill dishes · 1 rice · naan, raita &amp; salad · 1 dessert</span>
               </span>
             </label>
+            <label class="party-tier">
+              <input type="radio" name="Package" value="Build your own" disabled>
+              <span class="party-tier-body">
+                <span class="party-tier-name">Build your own</span>
+                <span class="party-price">Choose a base package</span>
+                <span>Adjust the number of dishes and see your estimated quote when your menu is complete.</span>
+              </span>
+            </label>
           </fieldset>
+          <div class="party-custom-base" id="party-custom-base" hidden>
+            <label for="party-base">Start with a package</label>
+            <select id="party-base" name="Custom base package" disabled>
+              <option value="Khyber Table">Khyber Table · $28/person</option>
+              <option value="Khyber Feast">Khyber Feast · $32/person</option>
+              <option value="Tandoori Feast">Tandoori Feast · $36/person</option>
+            </select>
+            <p>Extra dishes add food for every guest. Removing an included starter gives a $2/person credit.</p>
+          </div>
           <p class="party-fallback" id="party-fallback">To plan your package, call <a href="tel:+16045930080">604-593-0080</a> or <a href="mailto:catering@khyberchai.com">email our catering team</a>.</p>
 
           <div class="party-builder" id="party-builder" hidden>
             <div class="party-dishes">
               <h3>Pick your dishes</h3>
               <p class="party-inclusions" id="party-inclusions"></p>
-              <p class="party-adjustment-note">Dish price adjustments are per person.</p>
+              <p class="party-adjustment-note" id="party-adjustment-copy">Dish price adjustments are per person.</p>
               <div id="party-dish-groups"></div>
             </div>
             <div class="party-booking">
@@ -151,6 +168,7 @@
                 <p>Estimated package subtotal</p>
                 <output id="party-estimate" for="party-guests party-takeaway">Enter your guest count</output>
                 <small id="party-calculation"></small>
+                <small id="party-breakdown" class="party-breakdown" hidden></small>
                 <small id="party-savings" class="party-savings" hidden></small>
               </div>
               <div class="party-fields">
@@ -159,7 +177,7 @@
                 <label class="party-full">Phone <span>(optional)</span><input name="Phone" type="tel" autocomplete="tel" maxlength="40"></label>
                 <label class="party-full">Event notes <span>(optional)</span><textarea name="Message" rows="3" maxlength="1000" placeholder="Dietary requests, timing or anything we should know"></textarea></label>
               </div>
-              <p class="party-fine-print">Prices in CAD before tax. We’ll confirm availability and your final total before you book.</p>
+              <p class="party-fine-print">Estimated quote in CAD before tax. We’ll review portions and availability, then confirm your final price before you book.</p>
               <button class="button" type="submit">Request this menu <span aria-hidden="true">↗</span></button>
               <p id="party-error" class="party-error" role="alert"></p>
             </div>
@@ -241,3 +259,4 @@
   </footer>
 </body>
 </html>
+
