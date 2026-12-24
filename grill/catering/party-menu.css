@@ -120,6 +120,7 @@
   font-size: 16px;
 }
 .party-custom-base p { margin: 9px 0 0; }
+.party-package-tip:not([hidden]) { font-weight: 700; color: var(--red); }
 .party-custom-count { margin: 3px 0 10px; font-size: 14px; }
 .party-custom-group .party-dish-adjustment { display: none; }
 .party-breakdown:not([hidden]) { display: block; margin-top: 6px; line-height: 1.5; }
