@@ -13,6 +13,7 @@ const customBase = document.querySelector("#party-custom-base");
 const customBaseSelect = document.querySelector("#party-base");
 const breakdown = document.querySelector("#party-breakdown");
 const adjustmentCopy = document.querySelector("#party-adjustment-copy");
+const packageTip = document.querySelector("#party-package-tip");
 const extraPrices = { Starters: 4, Curries: 7, Grill: 6, Rice: 5, Dessert: 3 };
 const maxExtra = { Starters: 2, Curries: 2, Grill: 2, Rice: 1, Dessert: 1 };
 const isCustom = () => partyForm.elements.Package.value === "Build your own";
@@ -172,6 +173,10 @@ function updateCountControls() {
   }
 }
 
+function resetCountControls() {
+  for (const group of groups) group.countSelect.replaceChildren();
+}
+
 function updateMenu() {
   const tier = currentPackage();
   inclusions.textContent = `Included with your package: ${tier.sides}.`;
@@ -205,6 +210,10 @@ function updateEstimate() {
     }
   }
   if (premiums) changes.push(`Premium dishes +${money.format(premiums)}/person`);
+  packageTip.hidden = !isCustom() || customBaseSelect.value !== "Khyber Feast"
+    || groups.find((group) => group.name === "Grill").countSelect.value !== "2";
+  packageTip.textContent = packageTip.hidden ? ""
+    : "Tip: Tandoori Feast includes two grill dishes for $36/person. Choose it as your base to compare.";
   const unitPriceCents = (basePrice + extras + premiums) * 100;
   const discountPercent = Number(takeaway.dataset.discountPercent);
   const discountCents = takeaway.checked ? Math.round(unitPriceCents * discountPercent / 100) : 0;
@@ -238,6 +247,7 @@ updateCountControls();
 
 tiers.forEach((tier) => tier.addEventListener("change", () => {
   error.textContent = "";
+  if (isCustom()) resetCountControls();
   updateCountControls();
   updateMenu();
   updateEstimate();
@@ -245,6 +255,7 @@ tiers.forEach((tier) => tier.addEventListener("change", () => {
 
 customBaseSelect.addEventListener("change", () => {
   error.textContent = "";
+  resetCountControls();
   updateCountControls();
   updateMenu();
   updateEstimate();
