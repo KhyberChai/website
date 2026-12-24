@@ -9,6 +9,13 @@ const estimate = document.querySelector("#party-estimate");
 const calculation = document.querySelector("#party-calculation");
 const savings = document.querySelector("#party-savings");
 const error = document.querySelector("#party-error");
+const customBase = document.querySelector("#party-custom-base");
+const customBaseSelect = document.querySelector("#party-base");
+const breakdown = document.querySelector("#party-breakdown");
+const adjustmentCopy = document.querySelector("#party-adjustment-copy");
+const extraPrices = { Starters: 4, Curries: 7, Grill: 6, Rice: 5, Dessert: 3 };
+const maxExtra = { Starters: 2, Curries: 2, Grill: 2, Rice: 1, Dessert: 1 };
+const isCustom = () => partyForm.elements.Package.value === "Build your own";
 
 const packages = {
   "Khyber Table": { starters: 1, grill: 1, sides: "Naan" },
@@ -87,7 +94,7 @@ function updateEventTimes() {
 }
 
 function currentPackage() {
-  return packages[partyForm.elements.Package.value];
+  return packages[isCustom() ? customBaseSelect.value : partyForm.elements.Package.value];
 }
 
 function element(tag, className, value) {
@@ -122,19 +129,54 @@ function makeGroup(category) {
     choices.append(label);
     return input;
   });
-  fieldset.append(legend, choices);
-  return { ...category, fieldset, count, inputs };
+  const countControl = element("div", "party-custom-count");
+  const countLabel = element("label", "", "Number of dishes");
+  const countSelect = document.createElement("select");
+  countSelect.setAttribute("aria-label", `Number of ${category.name.toLowerCase()} dishes`);
+  countLabel.append(countSelect);
+  countControl.append(countLabel);
+  fieldset.append(legend, countControl, choices);
+  return { ...category, fieldset, count, countControl, countSelect, inputs };
 }
 
 function selectedDishes(group) {
   return group.inputs.filter((input) => input.checked);
 }
 
+function targetCount(group, tier) {
+  return isCustom() ? Number(group.countSelect.value) : group.limit(tier);
+}
+
+function updateCountControls() {
+  const tier = currentPackage();
+  customBase.hidden = !isCustom();
+  customBaseSelect.disabled = !isCustom();
+  adjustmentCopy.textContent = isCustom()
+    ? "Select your dishes first. Your estimated quote appears once the menu is complete."
+    : "Dish price adjustments are per person.";
+  for (const group of groups) {
+    const base = group.limit(tier);
+    const minimum = group.name === "Starters" ? 0 : base;
+    const maximum = Math.min(group.dishes.length, base + maxExtra[group.name]);
+    const current = group.countSelect.options.length ? Number(group.countSelect.value) : base;
+    group.countSelect.replaceChildren(...Array.from(
+      { length: maximum - minimum + 1 },
+      (_, offset) => {
+        const n = minimum + offset;
+        return new Option(`${n} ${n === 1 ? "dish" : "dishes"}`, String(n));
+      },
+    ));
+    group.countSelect.value = String(current >= minimum && current <= maximum ? current : base);
+    group.countControl.hidden = !isCustom();
+    group.fieldset.classList.toggle("party-custom-group", isCustom());
+  }
+}
+
 function updateMenu() {
   const tier = currentPackage();
   inclusions.textContent = `Included with your package: ${tier.sides}.`;
   for (const group of groups) {
-    const limit = group.limit(tier);
+    const limit = targetCount(group, tier);
     selectedDishes(group).slice(limit).forEach((input) => { input.checked = false; });
     const selected = selectedDishes(group).length;
     group.count.textContent = `Choose ${limit} · ${selected}/${limit} selected`;
@@ -142,44 +184,81 @@ function updateMenu() {
 }
 
 function updateEstimate() {
-  const tier = tiers.find((input) => input.checked);
-  const basePrice = Number(tier.labels[0].querySelector("data").value);
-  const adjustment = groups.flatMap(selectedDishes).reduce((total, input) => total + Number(input.dataset.adjustment), 0);
-  const unitPriceCents = (basePrice + adjustment) * 100;
+  const tier = currentPackage();
+  const baseName = isCustom() ? customBaseSelect.value : partyForm.elements.Package.value;
+  const basePrice = Number(tiers.find((input) => input.value === baseName).labels[0].querySelector("data").value);
+  const premiums = groups.flatMap(selectedDishes).reduce((total, input) => total + Number(input.dataset.adjustment), 0);
+  const changes = [];
+  let extras = 0;
+  if (isCustom()) {
+    for (const group of groups) {
+      const difference = targetCount(group, tier) - group.limit(tier);
+      if (difference > 0) {
+        const charge = difference * extraPrices[group.name];
+        extras += charge;
+        changes.push(`${difference} extra ${group.name.toLowerCase()} ${difference === 1 ? "dish" : "dishes"} +${money.format(charge)}/person`);
+      } else if (group.name === "Starters" && difference < 0) {
+        const credit = -difference * 2;
+        extras -= credit;
+        changes.push(`${-difference} starter ${difference === -1 ? "credit" : "credits"} −${money.format(credit)}/person`);
+      }
+    }
+  }
+  if (premiums) changes.push(`Premium dishes +${money.format(premiums)}/person`);
+  const unitPriceCents = (basePrice + extras + premiums) * 100;
   const discountPercent = Number(takeaway.dataset.discountPercent);
   const discountCents = takeaway.checked ? Math.round(unitPriceCents * discountPercent / 100) : 0;
   const discountedPriceCents = unitPriceCents - discountCents;
   const guests = guestCount.valueAsNumber;
   const hasGuests = guestCount.validity.valid && Number.isSafeInteger(guests) && Number.isSafeInteger(unitPriceCents * guests);
-  estimate.textContent = "Enter your guest count";
-  if (guestCount.validity.rangeUnderflow) {
-    estimate.textContent = `Minimum ${guestCount.min} guests`;
-  } else if (hasGuests) {
+  const complete = groups.every((group) => selectedDishes(group).length === targetCount(group, tier));
+  const showQuote = hasGuests && (!isCustom() || complete);
+  estimate.textContent = guestCount.validity.rangeUnderflow
+    ? `Minimum ${guestCount.min} guests`
+    : (hasGuests && isCustom() ? "Complete your dish selections to see your quote" : "Enter your guest count");
+  if (showQuote) {
     estimate.textContent = money.format(discountedPriceCents * guests / 100);
   }
-  calculation.textContent = `${hasGuests ? `${guests} × ` : ""}${money.format(discountedPriceCents / 100)} per person`;
-  savings.hidden = !takeaway.checked;
-  savings.textContent = takeaway.checked
-    ? `${discountPercent}% takeaway discount saves ${money.format(discountCents * (hasGuests ? guests : 1) / 100)}${hasGuests ? "" : " per person"}`
-    : "";
-  return hasGuests;
+  calculation.textContent = showQuote ? `${guests} × ${money.format(discountedPriceCents / 100)} per person` : "";
+  breakdown.hidden = !showQuote || !isCustom();
+  breakdown.textContent = breakdown.hidden
+    ? ""
+    : [`Based on ${baseName} ${money.format(basePrice)}/person`, ...changes].join(" · ");
+  savings.hidden = !showQuote || !takeaway.checked;
+  savings.textContent = savings.hidden ? ""
+    : `${discountPercent}% takeaway discount saves ${money.format(discountCents * guests / 100)}`;
+  return showQuote;
 }
 
 const groups = menu.map(makeGroup);
 const dishGroups = document.querySelector("#party-dish-groups");
 dishGroups.append(...groups.map((group) => group.fieldset));
 tiers.forEach((tier) => { tier.disabled = false; });
+updateCountControls();
 
 tiers.forEach((tier) => tier.addEventListener("change", () => {
   error.textContent = "";
+  updateCountControls();
   updateMenu();
   updateEstimate();
 }));
 
+customBaseSelect.addEventListener("change", () => {
+  error.textContent = "";
+  updateCountControls();
+  updateMenu();
+  updateEstimate();
+});
+
 dishGroups.addEventListener("change", (event) => {
   const group = groups.find((item) => item.fieldset.contains(event.target));
-  const limit = group.limit(currentPackage());
   error.textContent = "";
+  if (event.target === group.countSelect) {
+    updateMenu();
+    updateEstimate();
+    return;
+  }
+  const limit = targetCount(group, currentPackage());
   if (selectedDishes(group).length > limit) {
     event.target.checked = false;
     group.count.textContent = `${limit}/${limit} selected · Deselect to swap`;
@@ -200,10 +279,10 @@ partyForm.addEventListener("submit", (event) => {
     return;
   }
   const tier = currentPackage();
-  const missing = groups.find((group) => selectedDishes(group).length !== group.limit(tier));
+  const missing = groups.find((group) => selectedDishes(group).length !== targetCount(group, tier));
   if (missing) {
     event.preventDefault();
-    error.textContent = `Choose ${missing.limit(tier)} from ${missing.name.toLowerCase()} to complete your menu.`;
+    error.textContent = `Choose ${targetCount(missing, tier)} from ${missing.name.toLowerCase()} to complete your menu.`;
     missing.inputs[0].focus();
     return;
   }
@@ -222,9 +301,11 @@ partyForm.addEventListener("submit", (event) => {
       return `${group.name}: ${dishes.join(", ")}`;
     }),
     `Included sides: ${tier.sides}`,
+    ...(isCustom() ? [`Custom base package: ${customBaseSelect.value}`, ...groups.map((group) =>
+      `${group.name} dishes requested: ${targetCount(group, tier)}`)] : []),
   ].join("\n");
   document.querySelector("#party-subtotal-details").value =
-    [`${estimate.textContent} CAD before tax (${calculation.textContent})`, savings.textContent].filter(Boolean).join("\n");
+    [`${estimate.textContent} CAD before tax (${calculation.textContent})`, breakdown.textContent, savings.textContent].filter(Boolean).join("\n");
 });
 
 updateMenu();
@@ -232,3 +313,4 @@ updateEstimate();
 updateEventTimes();
 document.querySelector("#party-builder").hidden = false;
 document.querySelector("#party-fallback").hidden = true;
+
