@@ -25,17 +25,18 @@ const packages = {
   "Khyber Table": { starters: 1, grill: 1, sides: "Naan" },
   "Khyber Feast": { starters: 2, grill: 1, sides: "Naan, raita and salad" },
   "Tandoori Feast": { starters: 2, grill: 2, sides: "Naan, raita and salad" },
+  "Ultimate Feast": { starters: 2, curries: 2, grill: 3, rice: 2, dessert: 2, sides: "Naan, raita and salad" },
 };
 
 const menu = [
   {
     name: "Starters",
     limit: (tier) => tier.starters,
-    dishes: ["Vegetable Samosas", "Chicken Samosas", "Veg Pakoras", "Mantu", "Dahi Bharay", "Samosa Chaat", "Chana (Papri) Chaat"],
+    dishes: ["Vegetable Samosas", "Chicken Samosas", "Veg Pakoras", { name: "Mantu", adjustment: 2 }, "Dahi Bharay", "Samosa Chaat", "Chana (Papri) Chaat"],
   },
   {
     name: "Curries",
-    limit: () => 1,
+    limit: (tier) => tier.curries || 1,
     dishes: ["Butter Chicken", "Chicken Handi", { name: "Beef Qourma", adjustment: 2 }, "Daal Gosht", "Kebab Masala", "Butter Paneer", "Channa Daal"],
   },
   {
@@ -45,12 +46,12 @@ const menu = [
   },
   {
     name: "Rice",
-    limit: () => 1,
+    limit: (tier) => tier.rice || 1,
     dishes: ["Dum Chicken Biryani", "Kabuli Pulao", "Jeera Rice", "Chana Pulao"],
   },
   {
     name: "Dessert",
-    limit: () => 1,
+    limit: (tier) => tier.dessert || 1,
     dishes: ["Shahi Tukde", "Gulab Jamun", "Kheer", { name: "Gajar Halwa", adjustment: 2 }],
   },
 ];
