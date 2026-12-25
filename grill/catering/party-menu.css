@@ -36,7 +36,7 @@
 
 .party-tiers {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -97,6 +97,33 @@
 }
 
 .party-builder[hidden] { display: none; }
+
+.party-custom-base {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  font-size: 14px;
+}
+
+.party-custom-base[hidden], .party-custom-count[hidden] { display: none; }
+.party-custom-base label { display: block; font-weight: 700; }
+.party-custom-base select, .party-custom-count select {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 32px 8px 10px;
+  border: 1px solid #ab9e8c;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+.party-custom-base p { margin: 9px 0 0; }
+.party-package-tip:not([hidden]) { font-weight: 700; color: var(--red); }
+.party-custom-count { margin: 3px 0 10px; font-size: 14px; }
+.party-custom-group .party-dish-adjustment { display: none; }
+.party-breakdown:not([hidden]) { display: block; margin-top: 6px; line-height: 1.5; }
 
 .party-dishes, .party-booking {
   min-width: 0;
@@ -258,6 +285,10 @@
   .party-builder { grid-template-columns: 1fr; }
 }
 
+@media (min-width: 581px) and (max-width: 980px) {
+  .party-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 580px) {
   .party-section > .wrap { padding-inline: 4%; }
   .party-tiers { grid-template-columns: 1fr; gap: 8px; }
@@ -270,3 +301,4 @@
   }
   .party-tier-body > span:last-child { grid-column: 1 / -1; }
 }
+
