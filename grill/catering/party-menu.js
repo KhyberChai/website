@@ -14,7 +14,9 @@ const customBaseSelect = document.querySelector("#party-base");
 const breakdown = document.querySelector("#party-breakdown");
 const adjustmentCopy = document.querySelector("#party-adjustment-copy");
 const packageTip = document.querySelector("#party-package-tip");
-const extraPrices = { Starters: 4, Curries: 7, Grill: 6, Rice: 5, Dessert: 3 };
+// A second grill choice is the $4 step from Khyber Feast to Tandoori Feast.
+// The $4 Table-to-Feast step includes a starter ($3) plus raita and salad ($1).
+const extraPrices = { Starters: 3, Curries: 4, Grill: 4, Rice: 2, Dessert: 2 };
 const maxExtra = { Starters: 2, Curries: 2, Grill: 2, Rice: 1, Dessert: 1 };
 const isCustom = () => partyForm.elements.Package.value === "Build your own";
 
@@ -213,7 +215,7 @@ function updateEstimate() {
   packageTip.hidden = !isCustom() || customBaseSelect.value !== "Khyber Feast"
     || groups.find((group) => group.name === "Grill").countSelect.value !== "2";
   packageTip.textContent = packageTip.hidden ? ""
-    : "Tip: Tandoori Feast includes two grill dishes for $36/person. Choose it as your base to compare.";
+    : "Tip: Your second grill dish matches the $36/person Tandoori Feast. Choose that base for the standard package.";
   const unitPriceCents = (basePrice + extras + premiums) * 100;
   const discountPercent = Number(takeaway.dataset.discountPercent);
   const discountCents = takeaway.checked ? Math.round(unitPriceCents * discountPercent / 100) : 0;
