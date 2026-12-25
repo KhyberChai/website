@@ -47,6 +47,8 @@
   cursor: pointer;
 }
 
+.party-tier:last-child { grid-column: span 2; }
+
 .party-tier > input {
   position: absolute;
   inset: 19px auto auto 17px;
@@ -292,6 +294,7 @@
 @media (max-width: 580px) {
   .party-section > .wrap { padding-inline: 4%; }
   .party-tiers { grid-template-columns: 1fr; gap: 8px; }
+  .party-tier:last-child { grid-column: auto; }
   .party-tier-body {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
