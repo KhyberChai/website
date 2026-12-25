@@ -25,7 +25,7 @@ const packages = {
   "Khyber Table": { starters: 1, grill: 1, sides: "Naan" },
   "Khyber Feast": { starters: 2, grill: 1, sides: "Naan, raita and salad" },
   "Tandoori Feast": { starters: 2, grill: 2, sides: "Naan, raita and salad" },
-  "Ultimate Feast": { starters: 2, curries: 2, grill: 3, rice: 2, dessert: 2, sides: "Naan, raita and salad" },
+  "Ultimate Feast": { starters: 2, curries: 2, grill: 3, rice: 1, dessert: 2, sides: "Naan, raita and salad" },
 };
 
 const menu = [
