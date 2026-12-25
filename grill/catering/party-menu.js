@@ -18,6 +18,7 @@ const packageTip = document.querySelector("#party-package-tip");
 // The $4 Table-to-Feast step includes a starter ($3) plus raita and salad ($1).
 const extraPrices = { Starters: 3, Curries: 4, Grill: 4, Rice: 2, Dessert: 2 };
 const maxExtra = { Starters: 2, Curries: 2, Grill: 2, Rice: 1, Dessert: 1 };
+const dishLabels = { Starters: "starter", Curries: "curry", Grill: "grill", Rice: "rice", Dessert: "dessert" };
 const isCustom = () => partyForm.elements.Package.value === "Build your own";
 
 const packages = {
@@ -135,7 +136,7 @@ function makeGroup(category) {
   const countControl = element("div", "party-custom-count");
   const countLabel = element("label", "", "Number of dishes");
   const countSelect = document.createElement("select");
-  countSelect.setAttribute("aria-label", `Number of ${category.name.toLowerCase()} dishes`);
+  countSelect.setAttribute("aria-label", `Number of ${dishLabels[category.name]} dishes`);
   countLabel.append(countSelect);
   countControl.append(countLabel);
   fieldset.append(legend, countControl, choices);
@@ -203,7 +204,8 @@ function updateEstimate() {
       if (difference > 0) {
         const charge = difference * extraPrices[group.name];
         extras += charge;
-        changes.push(`${difference} extra ${group.name.toLowerCase()} ${difference === 1 ? "dish" : "dishes"} +${money.format(charge)}/person`);
+        const dish = dishLabels[group.name];
+        changes.push(`${difference} extra ${dish} ${difference === 1 ? "dish" : "dishes"} +${money.format(charge)}/person`);
       } else if (group.name === "Starters" && difference < 0) {
         const credit = -difference * 2;
         extras -= credit;
