@@ -234,6 +234,14 @@
 
 .party-fields textarea { resize: vertical; }
 
+.party-dining-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #32615e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .party-full { grid-column: 1 / -1; }
 
 .party-takeaway { margin-top: 12px; }
