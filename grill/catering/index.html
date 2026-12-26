@@ -30,7 +30,22 @@
     .tray-grid h3{font-size:30px;margin:0 0 14px}
     .tray-grid ul{list-style:none;margin:0;padding:0}
     .tray-grid li{border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+    .dessert-intro{margin:38px 0 18px}
+    .dessert-intro h3{font-size:clamp(34px,4vw,48px);margin:0 0 6px;color:var(--red)}
+    .dessert-intro p{margin:0;max-width:65ch}
+    .dessert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 20px}
+    .dessert-card{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fffdf8}
+    .dessert-card img{display:block;width:100%;aspect-ratio:1.4;object-fit:cover}
+    .dessert-card-body{padding:18px}
+    .dessert-card h4{font:700 29px/1.1 var(--heading);margin:0 0 8px}
+    .dessert-card p{font-size:14px;line-height:1.5;margin:0 0 14px}
+    .dessert-card dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+    .dessert-card dt,.dessert-card dd{margin:0}
+    .dessert-card dd{font-weight:700;color:var(--red)}
+    .dessert-note{font-size:13px;line-height:1.5;max-width:75ch;margin:0 0 18px}
     @media(max-width:760px){.tray-grid{grid-template-columns:1fr}.tray-grid article{padding:20px}}
+    @media(max-width:900px){.dessert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.dessert-grid{grid-template-columns:1fr}}
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0MJYQ4XEZ"></script>
@@ -235,6 +250,34 @@
         </article>
       </div>
       <a class="button" href="https://khyber-chai-grill.square.site/catering">View sizes and prices <span aria-hidden="true">↗</span></a>
+      <div class="dessert-intro" id="dessert-trays">
+        <h3>Dessert trays</h3>
+        <p>Choose 3, 6 or 10 full servings. Prices are in Canadian dollars before tax. Tell us your dessert, size and event date when you inquire.</p>
+      </div>
+      <div class="dessert-grid">
+        <article class="dessert-card">
+          <img src="/assets/dessert-trays/shahi-tukde.webp" alt="Illustration of Shahi Tukde in a catering tray" width="960" height="960" loading="lazy">
+          <div class="dessert-card-body"><h4>Shahi Tukde</h4><p>Golden bread soaked in sweet, creamy rabri.</p><dl><dt>3 servings</dt><dd>$29</dd><dt>6 servings</dt><dd>$54</dd><dt>10 servings</dt><dd>$85</dd></dl></div>
+        </article>
+        <article class="dessert-card">
+          <img src="/assets/dessert-trays/gajar-halwa.webp" alt="Illustration of Gajar Ka Halwa in a catering tray" width="960" height="960" loading="lazy">
+          <div class="dessert-card-body"><h4>Gajar Ka Halwa</h4><p>Warm carrot halwa, made for sharing.</p><dl><dt>3 servings</dt><dd>$34</dd><dt>6 servings</dt><dd>$65</dd><dt>10 servings</dt><dd>$102</dd></dl></div>
+        </article>
+        <article class="dessert-card">
+          <img src="/assets/dessert-trays/kheer.webp" alt="Illustration of Kheer in a catering tray" width="960" height="960" loading="lazy">
+          <div class="dessert-card-body"><h4>Kheer</h4><p>Creamy rice pudding with a delicate sweetness.</p><dl><dt>3 servings</dt><dd>$26</dd><dt>6 servings</dt><dd>$49</dd><dt>10 servings</dt><dd>$75</dd></dl></div>
+        </article>
+        <article class="dessert-card">
+          <img src="/assets/dessert-trays/gulab-jamun.webp" alt="Illustration of Gulab Jamun in a catering tray" width="960" height="960" loading="lazy">
+          <div class="dessert-card-body"><h4>Gulab Jamun</h4><p>Two pieces per serving in sweet syrup.</p><dl><dt>3 servings · 6 pieces</dt><dd>$17</dd><dt>6 servings · 12 pieces</dt><dd>$32</dd><dt>10 servings · 20 pieces</dt><dd>$51</dd></dl></div>
+        </article>
+        <article class="dessert-card">
+          <img src="/assets/dessert-trays/slice-of-day.webp" alt="Illustration of cake slices; flavours vary by day" width="960" height="960" loading="lazy">
+          <div class="dessert-card-body"><h4>Slice of the Day</h4><p>Individual cake slices; flavour and availability vary.</p><dl><dt>3 slices</dt><dd>$20</dd><dt>6 slices</dt><dd>$38</dd><dt>10 slices</dt><dd>$60</dd></dl></div>
+        </article>
+      </div>
+      <p class="dessert-note">Dessert images show an example of the presentation. Availability and the Slice of the Day flavour are confirmed when you order.</p>
+      <a class="button outline" href="mailto:catering@khyberchai.com?subject=Surrey%20dessert%20tray%20inquiry">Ask about dessert trays <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <footer class="footer">
